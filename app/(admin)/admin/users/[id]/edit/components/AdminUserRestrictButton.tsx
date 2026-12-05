@@ -95,6 +95,7 @@ function DialogSelectRestrictionReason({
   const [showRestrictionDialog, setShowRestrictionDialog] = useState(false);
   const [restrictionReasonType, setRestrictionReasonType] = useState("");
   const [restrictionReasonCustom, setRestrictionReasonCustom] = useState("");
+  const [modComment, setModComment] = useState("");
 
   return (
     <Dialog
@@ -151,6 +152,18 @@ function DialogSelectRestrictionReason({
               />
             </div>
           )}
+
+          <div className="space-y-2">
+            <Label>Mod Comment (optional):</Label>
+            <textarea
+              className="h-32 max-h-96 w-full rounded-lg bg-card p-2 text-sm text-current"
+              value={modComment}
+              maxLength={1024}
+              onChange={e => setModComment(e.target.value)}
+              placeholder="Only visible to staff, never shown to the user..."
+              rows={4}
+            />
+          </div>
         </div>
         <DialogFooter className="gap-2">
           <DialogClose asChild>
@@ -165,6 +178,7 @@ function DialogSelectRestrictionReason({
                   ? restrictionReasonCustom
                   : restrictionReasonType
               }
+              modComment={modComment.trim()}
             >
               <Button
                 variant="destructive"
@@ -188,11 +202,13 @@ function DialogConfirmActionReason({
   user,
   actionType,
   restrictionReason,
+  modComment,
 }: {
   children: ReactNode;
   user: UserSensitiveResponse;
   actionType: "restrict" | "unrestrict";
   restrictionReason?: string;
+  modComment?: string;
 }) {
   const [showRestrictionConfirm, setShowRestrictionConfirm] = useState(false);
 
@@ -208,6 +224,7 @@ function DialogConfirmActionReason({
       await editRestriction({
         is_restrict: isRestrict,
         restriction_reason: isRestrict ? restrictionReason : null,
+        mod_comment: isRestrict && modComment ? modComment : null,
       });
 
       setShowRestrictionConfirm(false);
@@ -302,6 +319,15 @@ function DialogConfirmActionReason({
             <CardHeader className="p-4 pb-2">Restriction Reason</CardHeader>
             <CardContent className="whitespace-pre-wrap px-4 pt-2 text-muted-foreground">
               {restrictionReason}
+            </CardContent>
+          </Card>
+        )}
+
+        {actionType === "restrict" && modComment && (
+          <Card>
+            <CardHeader className="p-4 pb-2">Mod Comment</CardHeader>
+            <CardContent className="whitespace-pre-wrap px-4 pt-2 text-muted-foreground">
+              {modComment}
             </CardContent>
           </Card>
         )}

@@ -470,6 +470,7 @@ export type EditUserPrivilegeRequest = {
 export type EditUserRestrictionRequest = {
   is_restrict: boolean;
   restriction_reason?: string | null;
+  mod_comment?: string | null;
 };
 
 export type EventScoreProcessingListResponse = {

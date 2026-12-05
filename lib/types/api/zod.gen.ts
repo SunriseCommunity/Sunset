@@ -289,6 +289,7 @@ export const zEditIgnoreLoginDataRequest = z.object({
 export const zEditUserRestrictionRequest = z.object({
   is_restrict: z.boolean(),
   restriction_reason: z.string().min(3).max(256).nullish(),
+  mod_comment: z.string().max(1024).nullish(),
 });
 
 export const zFavouritedResponse = z.object({
