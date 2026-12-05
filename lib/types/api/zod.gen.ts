@@ -289,6 +289,7 @@ export const zEditIgnoreLoginDataRequest = z.object({
 export const zEditUserRestrictionRequest = z.object({
   is_restrict: z.boolean(),
   restriction_reason: z.string().min(3).max(256).nullish(),
+  mod_comment: z.string().max(1024).nullish(),
 });
 
 export const zFavouritedResponse = z.object({
@@ -479,6 +480,7 @@ export const zScoreProcessingErrorCode = z.enum([
   "InvalidScoreState",
   "InvalidClientVersion",
   "InvalidReplay",
+  "RateLimited",
 ]);
 
 export const zScoreProcessingEventType = z.enum([
@@ -1366,6 +1368,10 @@ export const zGetScoreProcessingScoreByScoreIdPath = z.object({
 export const zGetScoreProcessingScoreByScoreIdResponse = zScoreProcessingPreviewResponse;
 
 export const zPostScoreProcessingByIdCancelPath = z.object({
+  id: z.number().int().gte(1).lte(2147483647),
+});
+
+export const zPostScoreProcessingByIdRetryPath = z.object({
   id: z.number().int().gte(1).lte(2147483647),
 });
 

@@ -470,6 +470,7 @@ export type EditUserPrivilegeRequest = {
 export type EditUserRestrictionRequest = {
   is_restrict: boolean;
   restriction_reason?: string | null;
+  mod_comment?: string | null;
 };
 
 export type EventScoreProcessingListResponse = {
@@ -760,6 +761,7 @@ export enum ScoreProcessingErrorCode {
   INVALID_SCORE_STATE = "InvalidScoreState",
   INVALID_CLIENT_VERSION = "InvalidClientVersion",
   INVALID_REPLAY = "InvalidReplay",
+  RATE_LIMITED = "RateLimited",
 }
 
 export enum ScoreProcessingEventType {
@@ -2139,6 +2141,47 @@ export type PostScoreProcessingByIdCancelErrors = {
 export type PostScoreProcessingByIdCancelError = PostScoreProcessingByIdCancelErrors[keyof PostScoreProcessingByIdCancelErrors];
 
 export type PostScoreProcessingByIdCancelResponses = {
+  /**
+     * OK
+     */
+  200: unknown;
+};
+
+export type PostScoreProcessingByIdRetryData = {
+  body?: never;
+  path: {
+    id: number;
+  };
+  query?: never;
+  url: "/score-processing/{id}/retry";
+};
+
+export type PostScoreProcessingByIdRetryErrors = {
+  /**
+     * Bad Request
+     */
+  400: ProblemDetailsResponseType;
+  /**
+     * Unauthorized
+     */
+  401: ProblemDetailsResponseType;
+  /**
+     * Forbidden
+     */
+  403: ProblemDetailsResponseType;
+  /**
+     * Not Found
+     */
+  404: ProblemDetailsResponseType;
+  /**
+     * Conflict
+     */
+  409: ProblemDetailsResponseType;
+};
+
+export type PostScoreProcessingByIdRetryError = PostScoreProcessingByIdRetryErrors[keyof PostScoreProcessingByIdRetryErrors];
+
+export type PostScoreProcessingByIdRetryResponses = {
   /**
      * OK
      */

@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, LucideHistory, LucideScanSearch, Play, Square } from "lucide-react";
+import { Download, ExternalLink, LucideHistory, LucideScanSearch, Play, Square } from "lucide-react";
 import Link from "next/link";
 import { use, useState } from "react";
 
@@ -22,6 +22,7 @@ import {
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { useBeatmap } from "@/lib/hooks/api/beatmap/useBeatmap";
+import { useDownloadReplay } from "@/lib/hooks/api/score/useDownloadReplay";
 import {
   useCancelScoreProcessingTask,
   useCreateScoreProcessingTask,
@@ -111,7 +112,7 @@ export default function Page(props: { params: Promise<{ id: string }> }) {
             <span className="text-lg font-semibold">Score utilities</span>
           </div>
         </CardTitle>
-        <ScoreUtilities scoreId={scoreId} />
+        <ScoreUtilities scoreId={scoreId} hasReplay={score.has_replay} />
       </Card>
 
       <Card className="space-y-2 p-4">
@@ -141,7 +142,9 @@ function ScoreDetailError({ title, description }: { title: string; description: 
   );
 }
 
-function ScoreUtilities({ scoreId }: { scoreId: number }) {
+function ScoreUtilities({ scoreId, hasReplay }: { scoreId: number; hasReplay: boolean }) {
+  const { isLoading: isReplayLoading, downloadReplay } = useDownloadReplay(scoreId);
+
   return (
     <div className="flex flex-col gap-4">
       <Button asChild variant="secondary">
@@ -170,9 +173,14 @@ function ScoreUtilities({ scoreId }: { scoreId: number }) {
             Open osu analyzer report
           </Link>
         </Button>
-        {/* TODO: Admin replay download */}
-        <Button variant="secondary" disabled className="w-full">
-          <ExternalLink className="mr-1 size-4" />
+        <Button
+          variant="secondary"
+          className="w-full"
+          onClick={downloadReplay}
+          disabled={!hasReplay}
+          isLoading={isReplayLoading}
+        >
+          <Download className="mr-1 size-4" />
           Download replay
         </Button>
       </div>
